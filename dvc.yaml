@@ -1,0 +1,16 @@
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps: [src/prepare.py]
+    params: [data]
+    outs: [data/processed]
+  train:
+    cmd: python -m src.train
+    deps: [src/train.py, src/common.py, data/processed]
+    params: [model, lora, train]
+    outs: [models/lora-adapter]
+  benchmark:
+    cmd: python -m src.benchmark
+    deps: [src/benchmark.py, src/rag.py, src/common.py, data/processed, models/lora-adapter]
+    params: [benchmark, serve]
+    metrics: [results/benchmark.json]

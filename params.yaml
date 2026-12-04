@@ -1,0 +1,28 @@
+data:
+  dataset: databricks/databricks-dolly-15k
+  category: open_qa          # instruction -> answer, no context field
+  max_samples: 2000
+  test_size: 0.1
+  seed: 42
+model:
+  base: Qwen/Qwen2.5-0.5B-Instruct
+  adapter_dir: models/lora-adapter
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+train:
+  epochs: 2
+  batch_size: 4
+  lr: 0.0002
+  max_len: 512
+serve:
+  max_new_tokens: 128
+  rate_limit_per_min: 30
+  burst: 10
+benchmark:
+  n_prompts: 100
+  gpu_cost_per_hour: 0.50    # set this to YOUR real GPU price (USD/hour)
+  rag_top_k: 2
+mlflow:
+  experiment: llmops-lora
