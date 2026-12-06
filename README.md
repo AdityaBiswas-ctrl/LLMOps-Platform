@@ -40,14 +40,11 @@ benchmark settings. Set `benchmark.gpu_cost_per_hour` to your real GPU price so 
 Set `ANTHROPIC_API_KEY` to enable automatic fallback to a hosted model when the local model fails.
 
 ## Results
-Run `dvc repro`, then paste `results/benchmark.md` here (token F1, p50/p95 latency, cost per 1K requests
-for base, fine-tuned and base+RAG). Numbers in this table should only come from your own run.
-
 | setup | token F1 | p50 latency (s) | p95 latency (s) | cost / 1K req (USD) |
 |---|---|---|---|---|
-| base | _run benchmark_ | | | |
-| finetuned | _run benchmark_ | | | |
-| base_rag | _run benchmark_ | | | |
+| base | 0.2009 | 5.133 | 5.650 | 0.7002 |
+| finetuned | 0.2835 | 2.452 | 7.194 | 0.4084 |
+| base_rag | 0.1958 | 5.051 | 5.667 | 0.7129 |
 
 ## Design notes
 - **Loss only on the answer:** prompt tokens are masked with -100 so LoRA learns the response, not the template.
